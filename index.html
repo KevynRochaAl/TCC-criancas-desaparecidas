@@ -332,7 +332,7 @@
         <script>
         let imagemBase64 = "";
 
-        const API_BASE_URL = "http://ec2-107-21-157-142.compute-1.amazonaws.com:5000/";
+        const API_BASE_URL = "http://ec2-18-234-34-204.compute-1.amazonaws.com:5000/";
 
         const API_IDENTIFICAR_URL = API_BASE_URL + "detect-yolo";
         const API_ENVIO_URL = API_BASE_URL + "upload-images"; // Rota provisória para envio múltiplo ao S3.
@@ -645,7 +645,7 @@
             {
                 "boxes": [
                 {
-                    "category": "Child",
+                    "category": "Missing",
                     "h": 638,
                     "w": 638,
                     "x": 1,
@@ -660,7 +660,7 @@
             {
                 "boxes": [
                 {
-                    "category": "Other",
+                    "category": "Child",
                     "h": 148,
                     "w": 148,
                     "x": 1,
@@ -709,15 +709,13 @@
                 "2026-10-18": {
                 "Adult": 0,
                 "Child": 3,
-                "Missing": 0,
-                "Other": 1
+                "Missing": 1
                 }
             },
             "total": {
                 "Adult": 0,
                 "Child": 3,
-                "Missing": 0,
-                "Other": 1
+                "Missing": 0
             }
         };
 

@@ -126,7 +126,7 @@
 
                             <span class="legend-item">
                                 <i class="legend-dot other"></i>
-                                Outro
+                                Criança Desaparecida
                             </span>
                         </div>
 
@@ -179,7 +179,7 @@
                                 <span class="result-icon">●</span>
                                 <div>
                                     <strong id="otherCount">0</strong>
-                                    <span>Outros</span>
+                                    <span>Desaparecidos</span>
                                 </div>
                             </div>
 
@@ -274,7 +274,7 @@
                                     registrado</span>
                             </article>
                             <article class="dashboard-card">
-                                <span class="dashboard-card-label">Outros</span>
+                                <span class="dashboard-card-label">Desaparecidos</span>
                                 <strong id="dashOthers">--</strong>
                                 <span class="dashboard-card-note">Total
                                     registrado</span>
@@ -311,7 +311,7 @@
                             <div class="table-wrapper">
                                 <table class="dashboard-table">
                                     <thead>
-                                        <tr><th>Data</th><th>Crianças</th><th>Adultos</th><th>Outros</th><th>Total</th></tr>
+                                        <tr><th>Data</th><th>Crianças</th><th>Adultos</th><th>Desaparecidos</th><th>Total</th></tr>
                                     </thead>
                                     <tbody id="dashboardHistory">
                                         <tr><td colspan="5"
@@ -332,7 +332,7 @@
         <script>
         let imagemBase64 = "";
 
-        const API_BASE_URL = "http://ec2-18-234-34-204.compute-1.amazonaws.com:5000/";
+        const API_BASE_URL = "http://ec2-18-234-170-56.compute-1.amazonaws.com:5000/";
 
         const API_IDENTIFICAR_URL = API_BASE_URL + "detect-yolo";
         const API_ENVIO_URL = API_BASE_URL + "upload-images"; // Rota provisória para envio múltiplo ao S3.
@@ -924,7 +924,7 @@
             const totals = data.total || {};
             const children = Number(totals.Child || 0);
             const adults = Number(totals.Adult || 0);
-            const others = Number(totals.Other || 0);
+            const others = Number(totals.Missing || 0);
             const total = children + adults + others;
 
             document.getElementById("dashChildren").textContent = children;
@@ -945,7 +945,7 @@
             tbody.innerHTML = rows.map(([date, values]) => {
                 const childCount = Number(values.Child || 0);
                 const adultCount = Number(values.Adult || 0);
-                const otherCount = Number(values.Other || 0);
+                const otherCount = Number(values.Missing || 0);
                 const rowTotal = childCount + adultCount + otherCount;
                 return `<tr>
                     <td>${escapeHtml(date)}</td>
